@@ -337,14 +337,11 @@ export function mount(rawCtx: any): void {
   }
 
   // ── browser route ─────────────────────────────────────────────────────
-  const rejected = (req: any, res: any): boolean => {
-    const connection = ctx.get('connection')
-    const rejection = connection?.requestRejection?.(req)
-    if (rejection === undefined) return false
-    res.statusCode = rejection
-    res.end()
-    return true
-  }
+  /**
+   * 0.3 removed `connection.requestRejection`; admission is a route-level policy
+   * now. The route below declares `auth: 'required'`, so the web server answers
+   * 401/403 before this handler runs and no manual fence is needed.
+   */
 
   const sendJson = (res: any, status: number, value: unknown): void => {
     res.statusCode = status
@@ -399,8 +396,8 @@ export function mount(rawCtx: any): void {
   ctx.effect(() => ctx.webServer.register({
     kind: 'prefix',
     path: ROUTE_PATH,
+    auth: 'required',
     handler: async (req: any, res: any) => {
-      if (rejected(req, res)) return
       if (req.method !== 'POST') {
         res.statusCode = 405
         res.setHeader('allow', 'POST')

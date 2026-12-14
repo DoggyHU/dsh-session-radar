@@ -74,7 +74,7 @@ const ROW_BADGE_ID = PLUGIN_ID + '.row-badge'
 const ROW_BADGE_ORDER = 10
 
 /** Services required before this plugin mounts. */
-export const inject = ['slots', 'locale', 'configForms', 'shortcuts', 'sessions', 'workspaces', 'uiSession', 'uiWorkspace']
+export const inject = ['slots', 'locale', 'configForms', 'shortcuts', 'sessions', 'workspaces', 'uiSession', 'uiSession.sessionStatus', 'uiWorkspace']
 
 /**
  * Mount the browser half.
